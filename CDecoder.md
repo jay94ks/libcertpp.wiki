@@ -19,6 +19,28 @@ Tries to read an encoded ASN.1 value from the source span.
 
 **Returns:** True if an encoded value was successfully read; otherwise, false.
 
+### `static EDecoderStatus tryReadEncodedValue( const TReadOnlySpan<uint8_t>& source, EEncodingRule ruleSet, CTag& outTag, TReadOnlySpan<uint8_t>& outArea, size_t& bytesRead )`
+
+Reads an encoded ASN.1 value, reporting *why* a read did not succeed.
+
+The same operation as readEncodedValue() above, which is this call compared against
+EDEC_OK. It exists because the distinction between a value that is merely incomplete
+and one that is malformed cannot be recovered from a bool, and a caller feeding bytes
+in as they arrive -- off a socket, or a stream -- has to make exactly that decision:
+EDEC_NEED_MORE means read more and call again with a longer span, and every other
+non-OK status means this input will never parse no matter how much is appended.
+
+Note what EDEC_NEED_MORE does not tell you: how many more bytes. The length octets may
+themselves be the part that is truncated, in which case the total is not yet knowable.
+
+- **`source`** --- The source span containing ASN.1 encoded data.
+- **`ruleSet`** --- The ASN.1 encoding rule set to use.
+- **`outTag`** --- The output tag of the encoded value. Only meaningful on EDEC_OK.
+- **`outArea`** --- The output span containing the encoded value's content. Only meaningful on EDEC_OK. Note this is the *content*, while bytesRead covers tag, length and content -- iterating by the span descends into a constructed value, iterating by bytesRead steps over it.
+- **`bytesRead`** --- The number of bytes consumed from the source span. Only meaningful on EDEC_OK.
+
+**Returns:** EDEC_OK on success. EDEC_BAD_ARGS for an unknown ruleSet or a tag that cannot be decoded at all. EDEC_NEED_MORE if the source ends before the value does. EDEC_RESERVED for the reserved 0xFF length form, EDEC_TOO_BIG for a length (or an indefinite-length nesting depth) beyond what this decoder will process, and EDEC_PROHIBITED for an encoding the chosen rule set forbids -- an indefinite length under DER, or a CER segment over its own limit.
+
 ### `static bool readNextElement( TReadOnlySpan<uint8_t>& cursor, EEncodingRule ruleSet, CTag& outTag, TReadOnlySpan<uint8_t>& outArea )`
 
 Reads the next encoded ASN.1 value from a SEQUENCE/SET's content, advancing
@@ -254,4 +276,4 @@ while (CDecoder::readNextElement(cursor, EAENC_DER, childTag, childContent)) {
 
 ---
 
-*Reference generated from [`certpp/asn1/decoder.hpp`](https://github.com/jay94ks/libcertpp/blob/main/include/certpp/asn1/decoder.hpp) at commit `dbd30c3` (v1.0.1). The header is authoritative --- if this page disagrees with it, the header is right and this page needs regenerating.*
+*Reference generated from [`certpp/asn1/decoder.hpp`](https://github.com/jay94ks/libcertpp/blob/main/include/certpp/asn1/decoder.hpp) at commit `0834b29` (v1.0.1). The header is authoritative --- if this page disagrees with it, the header is right and this page needs regenerating.*

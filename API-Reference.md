@@ -1,6 +1,6 @@
 # API Reference
 
-One page per public class, struct and enum, generated from the headers at commit `dbd30c3` (v1.0.1).
+One page per public class, struct and enum, generated from the headers at commit `0834b29` (v1.0.1).
 
 The headers carry the Javadoc these pages are built from, so a header and a page that disagree means the page is stale --- trust the header. Each page links to the one it came from.
 

@@ -177,4 +177,4 @@ if (direct.compare(mont.modulus()) >= 0 || ordinary.compare(mont.modulus()) >= 0
 
 ---
 
-*Reference generated from [`certpp/utils/montgomery.hpp`](https://github.com/jay94ks/libcertpp/blob/main/include/certpp/utils/montgomery.hpp) at commit `dbd30c3` (v1.0.1). The header is authoritative --- if this page disagrees with it, the header is right and this page needs regenerating.*
+*Reference generated from [`certpp/utils/montgomery.hpp`](https://github.com/jay94ks/libcertpp/blob/main/include/certpp/utils/montgomery.hpp) at commit `0834b29` (v1.0.1). The header is authoritative --- if this page disagrees with it, the header is right and this page needs regenerating.*

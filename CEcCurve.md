@@ -162,4 +162,4 @@ if (encoded.size() != 1 + curve.fieldByteLen() * 2) {
 
 ---
 
-*Reference generated from [`certpp/crypto/eccurve.hpp`](https://github.com/jay94ks/libcertpp/blob/main/include/certpp/crypto/eccurve.hpp) at commit `dbd30c3` (v1.0.1). The header is authoritative --- if this page disagrees with it, the header is right and this page needs regenerating.*
+*Reference generated from [`certpp/crypto/eccurve.hpp`](https://github.com/jay94ks/libcertpp/blob/main/include/certpp/crypto/eccurve.hpp) at commit `0834b29` (v1.0.1). The header is authoritative --- if this page disagrees with it, the header is right and this page needs regenerating.*
